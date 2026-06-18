@@ -1,81 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
-  <title>Golviral Ads v4.2 - WORKING</title>
+  <title>GOLVIRAL ADS - FIRE EVERYTHING</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- Video.js + IMA -->
   <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet">
   <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-contrib-ads/6.9.0/videojs-contrib-ads.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-ima/1.12.0/videojs.ima.min.js"></script>
-  
-  <!-- Adcash -->
   <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
   
-  <style>
-    body { font-family: system-ui; background: #0a0a0a; color: white; padding: 20px; max-width: 600px; margin: auto }
-    .ad-box { border: 2px dashed #00ff88; padding: 15px; margin: 20px 0; border-radius: 10px }
-    button { background: #00ff88; color: black; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; width: 100%; margin-top: 10px }
-  </style>
+  <style>body{background:#000;color:#fff;padding:20px;font-family:Arial}div{margin:20px 0;border:1px solid #0f0;padding:10px}</style>
 </head>
 <body>
 
-<h2>🔥 Golviral Ads Test v4.2</h2>
-<p style="color:#aaa">1. Deploy to Vercel first. 2. Click "Load Ads" button. 3. Wait 24hrs if blank.</p>
+<h2>🔥 ALL ADS FIRE ON LOAD v4.2</h2>
 
-<!-- 1. INSTREAM VIDEO ADS -->
-<div class="ad-box">
-  <b>1. Instream Video - Zone: 11402798</b>
-  <video id="my-video" class="video-js vjs-default-skin" controls playsinline>
-    <source src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" type="application/x-mpegURL">
-  </video>
-  <button onclick="loadInstream()">▶ Load Instream Ads</button>
-</div>
+<video id="my-video" class="video-js" controls width="100%" height="250">
+  <source src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" type="application/x-mpegURL">
+</video>
 
-<!-- 2. VIDEO SLIDER -->
-<div class="ad-box">
-  <b>2. Video Slider - Zone: 11402794</b>
-  <div id="slider"></div>
-  <button onclick="loadSlider()">▶ Load Slider Ads</button>
-</div>
-
-<!-- 5. BANNER 300x250 -->
-<div class="ad-box">
-  <b>5. Banner 300x250 - Zone: 11453674</b>
-  <div id="banner"></div>
-  <button onclick="loadBanner()">▶ Load Banner Ads</button>
-</div>
-
-<!-- 3. INTERSTITIAL BUTTON -->
-<button onclick="loadInterstitial()">💥 Test Interstitial - Zone: 11402770</button>
-
-<!-- 4. IN-PAGE PUSH BUTTON -->
-<button onclick="loadPush()">🔔 Test In-Page Push - Zone: 11453602</button>
+<div id="slider"></div>
+<div id="banner"></div>
 
 <script>
-function loadInstream() {
-  const player = videojs("my-video");
-  player.ima({ adTagUrl: "https://youradexchange.com/video/select.php?r=11402798" });
-  player.play();
-}
+// 1. INSTREAM - FIRE IMMEDIATELY
+const player = videojs("my-video");
+player.ima({ adTagUrl: "https://youradexchange.com/video/select.php?r=11402798" });
+player.ready(() => player.play());
 
-function loadSlider() {
-  aclib.runVideoSlider({ zoneId: '11402794', container: 'slider' });
-}
+// 2. SLIDER - FIRE IMMEDIATELY  
+aclib.runVideoSlider({ zoneId: '11402794', container: 'slider' });
 
-function loadBanner() {
-  aclib.runBanner({ zoneId: '11453674', container: 'banner' });
-}
+// 3. INTERSTITIAL - FIRE AFTER 3 SEC
+setTimeout(() => aclib.runInterstitial({ zoneId: '11402770' }), 3000);
 
-function loadInterstitial() {
-  aclib.runInterstitial({ zoneId: '11402770' });
-}
+// 4. IN-PAGE PUSH - FIRE IMMEDIATELY
+aclib.runInPagePush({ zoneId: '11453602', maxAds: 5 });
 
-function loadPush() {
-  aclib.runInPagePush({ zoneId: '11453602', maxAds: 2 });
-}
+// 5. BANNER - FIRE IMMEDIATELY
+aclib.runBanner({ zoneId: '11453674', container: 'banner' });
 </script>
 
 </body>
